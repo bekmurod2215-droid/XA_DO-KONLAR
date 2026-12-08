@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XA doʻkonlar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#f4f0e9;--sf:#fffdf9;--ink:#17130f;--mu:#6f665a;--ln:#e0d7c7;--au:#85601c;--err:#a3262f;--sh:0 16px 36px -16px rgba(40,28,10,.4);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0c0a;--sf:#181512;--ink:#f1eadd;--mu:#9a9080;--ln:#2c261f;--au:#d3b073;--err:#ee7f87;--sh:0 16px 36px -16px #000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0c0a;--sf:#181512;--ink:#f1eadd;--mu:#9a9080;--ln:#2c261f;--au:#d3b073;--err:#ee7f87;--sh:0 16px 36px -16px #000;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--au);outline-offset:2px}
+h1,h2,h3,.pr,.lg b,.nm,.tot b,.cta b,.bar b,.num{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;font-variant-numeric:lining-nums}
+#app{max-width:560px;margin:0 auto;padding:0 18px 130px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;align-items:center;justify-content:space-between;height:62px;background:var(--bg)}
+header h2{font-size:26px;font-weight:500}.ph{width:44px}
+.lg{display:flex;align-items:baseline;gap:9px}.lg b{font-size:32px;letter-spacing:.16em;color:var(--au)}.lg i{font:italic 500 18px "Cormorant Garamond",Georgia,serif;color:var(--mu)}
+.ic{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--ln)}
+.badge{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:linear-gradient(135deg,#e6cb92,#b98f46);color:#17110a;font:700 11px/19px Manrope,sans-serif;text-align:center}
+.hero{padding:14px 0 4px}.hero h1{font-size:44px;line-height:1;font-weight:500}.hero p{color:var(--mu);margin-top:10px;max-width:36ch}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0;scrollbar-width:none}
+.chips button{flex:none;padding:9px 18px;border-radius:99px;border:1px solid var(--ln);color:var(--mu);font-weight:600;transition:.2s}
+.chips .on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 14px}
+.cd{display:block;width:100%;text-align:left}
+.nm{display:block;font-size:20px;line-height:1.1;margin:11px 0 7px}
+.sw{display:flex;gap:6px}.sw i{width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 1px var(--ln)}
+.pr{font-size:21px;color:var(--au);display:block}.cd .pr{margin-top:6px}
+.tl{display:block;aspect-ratio:1;padding:12%;border-radius:22px;border:1px solid var(--ln);background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--c) 34%,var(--sf)),var(--sf) 76%);transition:background .4s}
+.tl svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.28))}
+.tl.big{aspect-ratio:auto;padding:34px 0 22px;border:0;border-radius:28px 28px 0 0}.tl.big svg{width:56%;margin:0 auto}
+.tl.mini{width:92px;flex:none;padding:8%;border-radius:16px;align-self:flex-start}
+.bar{position:fixed;left:0;right:0;margin:0 auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(524px,calc(100% - 36px));display:flex;justify-content:space-between;align-items:center;padding:15px 24px;border-radius:99px;background:#15110d;color:#f4efe6;border:1px solid rgba(217,184,120,.4);box-shadow:var(--sh);font-weight:600;z-index:9}
+.bar b{font-size:21px;color:#e2c68c}
+.ov{position:fixed;inset:0;background:rgba(10,8,6,.55);backdrop-filter:blur(3px);z-index:30}.ov.an{animation:fi .25s}
+.sh{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;z-index:31;padding-bottom:env(safe-area-inset-bottom,0px)}.sh.an{animation:up .38s cubic-bezier(.2,.8,.2,1)}
+.x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 72%,transparent);z-index:2}
+.sb{padding:18px 22px 24px}.sb h2{font-size:30px;line-height:1.05;font-weight:500}.ds{color:var(--mu);margin-top:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.row b{text-align:right}
+h4{font-weight:500;color:var(--mu);margin:20px 0 10px;font-size:14px}h4 b{color:var(--ink);font-weight:600}
+.sws{display:flex;flex-wrap:wrap;padding:4px 5px}
+.dot{width:36px;height:36px;margin-right:14px;border-radius:50%;background:var(--k);box-shadow:inset 0 0 0 1px rgba(128,128,128,.4);position:relative}
+.dot.on::after{content:"";position:absolute;inset:-5px;border:1.5px solid var(--au);border-radius:50%}
+.sz{display:flex;flex-wrap:wrap;gap:8px}
+.sz button{min-width:52px;padding:11px 16px;border-radius:12px;border:1px solid var(--ln);font-weight:600;transition:.2s}
+.sz .on{border-color:var(--au);color:var(--au);box-shadow:inset 0 0 0 1px var(--au)}
+.st{display:inline-flex;align-items:center;border:1px solid var(--ln);border-radius:99px;height:46px}
+.st button{width:44px;height:100%;font-size:20px}.st span{min-width:24px;text-align:center;font-weight:700}
+.ft{display:grid;gap:16px;margin-top:22px}
+.cta{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 24px;border-radius:99px;background:linear-gradient(135deg,#e6cb92,#b98f46);color:#17110a;font-weight:700;box-shadow:var(--sh);transition:transform .15s}
+.cta:active{transform:scale(.985)}.cta b{font-size:21px}.cta>span:only-child{margin:auto}
+.ls{list-style:none;padding:0}.ln{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--ln)}
+.in{flex:1;min-width:0}.in h3{font-size:21px;line-height:1.1}.mu{color:var(--mu);font-size:13px}
+.rm{color:var(--mu);width:28px;height:28px;display:grid;place-items:center}
+.ln .pr{margin:2px 0 8px}.ln .st{height:38px}.ln .st button{width:36px}
+.lnk{color:var(--au);font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.ep{margin-top:12px;padding:14px;border-radius:16px;background:var(--sf);border:1px solid var(--ln)}.ep .dot{width:30px;height:30px;margin-right:12px}.ep .sz{margin-top:14px}
+.su{margin-top:22px;padding:18px;border-radius:20px;background:var(--sf);border:1px solid var(--ln);display:grid;gap:10px}
+.su .row>span{color:var(--mu)}.pg{display:block;height:3px;border-radius:2px;background:var(--ln);overflow:hidden;margin-top:8px}
+.pg u{display:block;height:100%;background:linear-gradient(90deg,#e6cb92,#b98f46)}
+.tot{padding-top:12px;border-top:1px solid var(--ln)}.tot span{color:var(--ink)!important}.tot b{font-size:28px;color:var(--au)}
+.dock{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:560px;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--ln);z-index:8}
+.em{text-align:center;padding:70px 0}.em p{color:var(--mu);margin:8px 0 26px}
+.stp{display:flex;gap:10px;margin:4px 0 8px}.stp span{flex:1;padding-top:10px;border-top:2px solid var(--ln);color:var(--mu);font-size:13px;font-weight:600}.stp .on{border-color:var(--au);color:var(--ink)}
+.fld{margin-top:14px}.fld label{display:block;font-size:13px;color:var(--mu);margin-bottom:6px;font-weight:500}
+.fld input,.fld textarea{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;font-size:16px;outline:0;transition:.2s}
+.fld input:focus,.fld textarea:focus{border-color:var(--au);box-shadow:0 0 0 3px color-mix(in srgb,var(--au) 24%,transparent)}
+.fld small{display:block;min-height:16px;margin-top:4px;color:var(--err);font-size:12.5px}.bad input,.bad textarea{border-color:var(--err)}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+.pm{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:16px;margin-top:10px;border-radius:16px;border:1px solid var(--ln);background:var(--sf);transition:.2s}
+.pm b{display:block;font-weight:600}.pm small{color:var(--mu);font-size:12.5px}.pm.on{border-color:var(--au);box-shadow:inset 0 0 0 1px var(--au)}
+.rd{width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid var(--mu);position:relative}.pm.on .rd{border-color:var(--au)}.pm.on .rd::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--au)}
+.cc{margin:20px 0 4px;max-width:340px;aspect-ratio:1.6;border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#322819,#0f0c09 62%);color:#e6cb92;border:1px solid rgba(217,184,120,.4);box-shadow:var(--sh)}
+.chip{display:block;width:42px;height:31px;border-radius:7px;background:linear-gradient(135deg,#e6cb92,#a77f3a)}
+.num{font-size:23px;letter-spacing:.1em}.cr{display:flex;justify-content:space-between;font-size:13px}
+.pc{display:grid;place-content:center;justify-items:center;gap:18px;z-index:40;background:rgba(10,8,6,.9);color:#f1eadd}
+.spin{width:54px;height:54px;border-radius:50%;border:2px solid rgba(217,184,120,.25);border-top-color:#d9b878;animation:sp 1s linear infinite}
+.ok{text-align:center;padding-top:56px}.ok h1{font-size:36px;font-weight:500;margin:18px 0 6px}.ok>p{color:var(--mu)}.ok .su{text-align:left;margin:26px 0}
+.ck{width:84px;height:84px}.ck *{stroke:var(--au)}.ck circle{stroke-dasharray:151;stroke-dashoffset:151;animation:dr .8s ease forwards}.ck path{stroke-dasharray:40;stroke-dashoffset:40;animation:dr .5s .6s ease forwards}
+#toast{position:fixed;left:50%;top:calc(74px + env(safe-area-inset-top,0px));transform:translate(-50%,-10px);background:#15110d;color:#f4efe6;padding:11px 20px;border-radius:99px;font-weight:600;font-size:14px;border:1px solid rgba(217,184,120,.4);opacity:0;pointer-events:none;transition:.3s;z-index:50}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@keyframes fi{from{opacity:0}}@keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes sp{to{transform:rotate(1turn)}}@keyframes dr{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ck *{stroke-dashoffset:0!important}}
+.tgb header .ic[data-a="back"]{visibility:hidden}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient></defs></svg>
+<div id="app"></div><div id="sheet"></div><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),
+I=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`,
+BAG=I('M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2'),X=I('M6 6l12 12M18 6L6 18'),BK=I('M15 5l-7 7 7 7'),
+e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+f=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' soʻm',
+clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+/* Mahsulot rasmi: t — emoji */
+const art=(t,c)=>`<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="186" rx="58" ry="5" fill="#000" fill-opacity=".18"/><text x="100" y="142" font-size="116" text-anchor="middle">${t}</text></svg>`;
+/* Katalog (namunaviy) */
+const P=[
+{id:1,n:'Qizil olma',k:'Mevalar',t:'🍎',p:16000,m:[1,2,5],d:'Shirin va sershira olma.',z:['1 kg','2 kg','5 kg'],c:[['Qizil','#c0392b'],['Yashil','#7fa83a'],['Sariq','#e0b43c']]},
+{id:2,n:'Banan',k:'Mevalar',t:'🍌',p:24000,m:[1,2],d:'Yumshoq va shirin banan.',z:['1 kg','2 kg'],c:[['Pishgan','#e8c547'],['Yarim pishgan','#b9c24a']]},
+{id:3,n:'Pomidor',k:'Sabzavotlar',t:'🍅',p:13000,m:[1,2,5],d:'Salat va qovurma uchun pomidor.',z:['1 kg','2 kg','5 kg'],c:[['Qizil','#d63a2f'],['Pushti','#e58c8c']]},
+{id:4,n:'Kartoshka',k:'Sabzavotlar',t:'🥔',p:7000,m:[1,5,10],d:'Qovurish va qaynatish uchun.',z:['1 kg','5 kg','10 kg'],c:[['Oq','#e4d3a8'],['Qizil','#b8553b']]},
+{id:5,n:'Sut',k:'Sut va tuxum',t:'🥛',p:13000,m:[1,2],d:'Ikki xil yogʻlilikdagi sut.',z:['1 l','2 l'],c:[['1.5%','#e8eef5'],['3.2%','#f6f1e3']]},
+{id:6,n:'Tuxum',k:'Sut va tuxum',t:'🥚',p:22000,m:[1,3],d:'Tovuq tuxumi, oq va jigarrang.',z:['10 ta','30 ta'],c:[['Oq','#f1ece0'],['Jigarrang','#b98a5a']]},
+{id:7,n:'Non',k:'Non va don',t:'🍞',p:5000,m:[1,3],d:'Oq yoki qora non.',z:['1 dona','3 dona'],c:[['Oq','#e8cfa0'],['Qora','#6b4a2b']]},
+{id:8,n:'Guruch',k:'Non va don',t:'🍚',p:19000,m:[1,2,5],d:'Palov uchun guruch.',z:['1 kg','2 kg','5 kg'],c:[['Lazer','#efe6cf'],['Devzira','#d9c99b']]}
+];
+const C=['Hammasi','Mevalar','Sabzavotlar','Sut va tuxum','Non va don'],
+M=[['card','Bank kartasi','Uzcard, Humo, Visa'],['payme','Payme','Ilova orqali toʻlash'],['click','Click','Ilova orqali toʻlash'],['cash','Naqd pul','Yetkazib berilganda toʻlanadi']];
+const pr=id=>P.find(p=>p.id==id),
+up=(p,s)=>p.m?Math.round(p.p*p.m[p.z.indexOf(s)]/1e3)*1e3:p.p,
+sub=()=>cart.reduce((a,i)=>a+up(pr(i.id),i.s)*i.q,0),
+cnt=()=>cart.reduce((a,i)=>a+i.q,0),
+ship=()=>!cart.length||sub()>=15e4?0:15000,
+key=(a,b)=>a.id==b.id&&a.c==b.c&&a.s==b.s;
+let cart=[],cat='Hammasi',view='shop',step=1,pay='card',sel=null,ed=-1,proc=false,done=null,E={},fresh=false;
+const D={n:'',t:'',a:'',cn:'',ce:'',cv:''};
+/* ===== Telegram Mini App ===== */
+/* Buyurtma yuborish: api — server manzili (POST, initData bilan); bot:true — tg.sendData (faqat reply-tugmadan ochilganda); ikkalasi boʻsh — demo */
+const CFG={api:'',bot:false},W=window.Telegram&&Telegram.WebApp,tg=W&&W.platform!='unknown'?W:null,
+tgv=v=>!!tg&&tg.isVersionAtLeast(v),hap=t=>{try{tg&&tg.HapticFeedback.notificationOccurred(t)}catch(_){}};
+function tgTheme(){const d=tg.colorScheme=='dark',c=d?'#0e0c0a':'#f4f0e9';document.documentElement.dataset.theme=d?'dark':'light';if(tgv('6.9')){tg.setHeaderColor(c);tg.setBackgroundColor(c)}}
+function tgSync(){if(tgv('6.1')){const b=tg.BackButton;!proc&&(sel||view=='cart'||view=='checkout')?b.show():b.hide()}}
+if(tg){tg.ready();tg.expand();tgTheme();tg.onEvent('themeChanged',tgTheme);if(tgv('7.7'))tg.disableVerticalSwipes();
+ if(tgv('6.1')){document.body.classList.add('tgb');tg.BackButton.onClick(()=>act(sel?'close':'back'))}
+ const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u)D.n=[u.first_name,u.last_name].filter(Boolean).join(' ')}
+const order=()=>({items:cart.map(i=>{const p=pr(i.id);return{id:p.id,name:p.n,color:p.c[i.c][0],size:i.s,qty:i.q,price:up(p,i.s)}}),subtotal:sub(),shipping:ship(),total:sub()+ship(),payment:pay,name:D.n.trim(),phone:D.t,address:D.a.trim()});
+async function submit(){
+ try{const o=order();
+  if(CFG.api){const r=await fetch(CFG.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order:o,initData:tg?tg.initData:''})});if(!r.ok)throw 0}
+  else if(CFG.bot&&tg){cart=[];save();tg.sendData(JSON.stringify(o));return}
+  else await new Promise(r=>setTimeout(r,1500));
+  finish()
+ }catch(_){proc=false;hap('error');render();toast('Buyurtma yuborilmadi, qayta urinib koʻring')}}
+try{cart=JSON.parse(localStorage.getItem('xa')||'[]').filter(i=>pr(i.id)&&pr(i.id).z.includes(i.s)&&pr(i.id).c[i.c]&&i.q>0)}catch(_){cart=[]}
+const save=()=>{try{localStorage.setItem('xa',JSON.stringify(cart))}catch(_){}};
+const fp=v=>{let d=v.replace(/\D/g,'');if(d.startsWith('998'))d=d.slice(3);d=d.slice(0,9);return d?'+998 '+[d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7)].filter(Boolean).join(' '):''};
+const bn=n=>{n=n.replace(/\s/g,'');return /^8600/.test(n)?'Uzcard':/^9860/.test(n)?'Humo':/^4/.test(n)?'Visa':/^5[1-5]/.test(n)?'Mastercard':''};
+const lu=s=>[...s].reverse().reduce((a,c,i)=>{let d=+c;if(i%2){d*=2;if(d>9)d-=9}return a+d},0)%10==0;
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
+const qs=(a,q,i='')=>`<div class="st"><button data-a="${a}" data-v="-1" data-i="${i}" aria-label="Kamaytirish">−</button><span>${q}</span><button data-a="${a}" data-v="1" data-i="${i}" aria-label="Koʻpaytirish">+</button></div>`;
+const hdr=t=>`<header><button class="ic" data-a="back" aria-label="Orqaga">${BK}</button><h2>${t}</h2><span class="ph"></span></header>`;
+const dots=(p,cur,a,i='')=>`<div class="sws">${p.c.map((c,k)=>`<button class="dot ${k==cur?'on':''}" style="background:${c[1]}" data-a="${a}" data-i="${i}" data-v="${k}" aria-label="${c[0]}"></button>`).join('')}</div>`;
+const sizes=(p,cur,a,i='')=>`<div class="sz">${p.z.map(z=>`<button class="${z==cur?'on':''}" data-a="${a}" data-i="${i}" data-v="${z}">${z}</button>`).join('')}</div>`;
+const fld=(k,l,x='',ta)=>`<div class="fld ${E[k]?'bad':''}"><label for="${k}">${l}</label>${ta?`<textarea id="${k}" data-f="${k}" rows="3" ${x}>${e(D[k])}</textarea>`:`<input id="${k}" data-f="${k}" value="${e(D[k])}" ${x}>`}<small>${E[k]||''}</small></div>`;
+
+function vShop(){
+ const L=P.filter(p=>cat=='Hammasi'||p.k==cat),n=cnt();
+ return `<header><div class="lg"><b>XA</b><i>doʻkonlar</i></div><button class="ic" data-a="cart" aria-label="Savat">${BAG}${n?`<span class="badge">${n}</span>`:''}</button></header>
+<section class="hero"><h1>Yangi mahsulotlar</h1><p>Turi va miqdorini tanlang, savatga soling va bir necha daqiqada buyurtma bering.</p></section>
+<nav class="chips">${C.map(k=>`<button class="${k==cat?'on':''}" data-a="cat" data-v="${k}">${k}</button>`).join('')}</nav>
+<main class="grid">${L.map(p=>`<button class="cd" data-a="open" data-v="${p.id}"><span class="tl" style="--c:${p.c[0][1]}">${art(p.t,p.c[0][1])}</span><span class="nm">${p.n}</span><span class="sw">${p.c.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</span><span class="pr">${f(p.p)}</span></button>`).join('')}</main>
+${n?`<button class="bar" data-a="cart"><span>Savatni koʻrish</span><b>${f(sub())}</b></button>`:''}`}
+
+function sheet(){
+ if(!sel)return '';
+ const p=pr(sel.id),col=p.c[sel.c][1],u=up(p,sel.s),an=fresh?' an':'';fresh=false;
+ return `<div class="ov${an}" data-a="close"></div><div class="sh${an}" role="dialog" aria-modal="true" aria-label="${p.n}"><button class="x" data-a="close" aria-label="Yopish">${X}</button>
+<div class="tl big" style="--c:${col}">${art(p.t,col)}</div>
+<div class="sb"><h2>${p.n}</h2><p class="ds">${p.d}</p>
+<h4>Turi: <b>${p.c[sel.c][0]}</b></h4>${dots(p,sel.c,'sc')}
+<h4>Miqdori: <b>${sel.s}</b></h4>${sizes(p,sel.s,'ss')}
+<div class="ft"><div class="row">${qs('sq',sel.q)}<span class="pr">${f(u*sel.q)}</span></div><button class="cta" data-a="add"><span>Savatga qoʻshish</span></button></div></div></div>`}
+
+function vCart(){
+ if(!cart.length)return hdr('Savat')+`<div class="em"><h2>Savatingiz boʻsh</h2><p>Mahsulotlardan oʻzingizga keraklisini tanlang.</p><button class="cta" data-a="back"><span>Mahsulotlarni koʻrish</span></button></div>`;
+ const s=sub(),sp=ship();
+ const rows=cart.map((i,x)=>{const p=pr(i.id),col=p.c[i.c][1];
+  return `<li class="ln"><span class="tl mini" style="--c:${col}">${art(p.t,col)}</span><div class="in"><div class="row"><h3>${p.n}</h3><button class="rm" data-a="rm" data-i="${x}" aria-label="Olib tashlash">${X}</button></div><p class="mu">${p.c[i.c][0]}, ${i.s=='Yagona'?'yagona oʻlcham':i.s}</p><span class="pr">${f(up(p,i.s)*i.q)}</span><div class="row">${qs('cq',i.q,x)}<button class="lnk" data-a="ed" data-i="${x}">${ed==x?'Tayyor':'Oʻzgartirish'}</button></div>${ed==x?`<div class="ep">${dots(p,i.c,'ec',x)}${sizes(p,i.s,'es',x)}</div>`:''}</div></li>`}).join('');
+ return hdr('Savat')+`<ul class="ls">${rows}</ul>
+<div class="su"><div class="row"><span>Mahsulotlar</span><b>${f(s)}</b></div><div class="row"><span>Yetkazib berish</span><b>${sp?f(sp):'Bepul'}</b></div>
+<div><p class="mu">${sp?`Bepul yetkazib berishgacha ${f(15e4-s)} qoldi`:'Yetkazib berish siz uchun bepul'}</p><i class="pg"><u style="width:${Math.min(100,s/1500)}%"></u></i></div>
+<div class="row tot"><span>Jami</span><b>${f(s+sp)}</b></div></div>
+<div class="dock"><button class="cta" data-a="co"><span>Buyurtma berish</span><b>${f(s+sp)}</b></button></div>`}
+
+function vCo(){
+ const tot=sub()+ship(),bar=`<div class="stp"><span class="on">1 Yetkazish</span><span class="${step==2?'on':''}">2 Toʻlov</span></div>`;
+ if(step==1)return hdr('Buyurtma')+bar+fld('n','Ism familiya','autocomplete="name"')+fld('t','Telefon raqami','inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67"')+fld('a','Yetkazib berish manzili','autocomplete="street-address" placeholder="Shahar, koʻcha, uy, xonadon"',1)+`<p class="mu">Buyurtma tez orada yetkaziladi.</p><div class="dock"><button class="cta" data-a="s2"><span>Toʻlovga oʻtish</span></button></div>`;
+ const pm=M.map(([k,n,d])=>`<button class="pm ${pay==k?'on':''}" data-a="pm" data-v="${k}"><i class="rd"></i><span><b>${n}</b><small>${d}</small></span></button>`).join('');
+ const cc=pay=='card'?`<div class="cc"><i class="chip"></i><div id="pn" class="num">${D.cn||'•••• •••• •••• ••••'}</div><div class="cr"><span id="pb">${bn(D.cn)||'Karta'}</span><span id="pe">${D.ce||'MM/YY'}</span></div></div>`+fld('cn','Karta raqami','inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000"')+`<div class="two">`+fld('ce','Amal qilish muddati','inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY"')+fld('cv','CVV','type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="3" placeholder="•••"')+`</div><p class="mu">Demo rejim: karta ma’lumotlari hech qayerga yuborilmaydi.</p>`
+  :`<p class="mu" style="margin-top:14px">${pay=='cash'?'Buyurtmani qabul qilganingizda kuryerga toʻlaysiz.':'Toʻlash tugmasini bosganingizda '+(pay=='payme'?'Payme':'Click')+' orqali toʻlov amalga oshiriladi (demo).'}</p>`;
+ return hdr('Toʻlov')+bar+`<div class="su"><div class="row"><b>Yetkazish</b><button class="lnk" data-a="back">Oʻzgartirish</button></div><p>${e(D.n)}, ${e(D.t)}</p><p class="mu">${e(D.a)}</p></div>${pm}${cc}<div class="dock"><button class="cta" data-a="pay"><span>${pay=='cash'?'Tasdiqlash':'Toʻlash'}</span><b>${f(tot)}</b></button></div>`}
+
+function vDone(){return `<section class="ok"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke-width="1.5"/><path d="M15 27l8 8 15-17" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Buyurtma qabul qilindi</h1><p>Rahmat, ${e(done.n)}! Buyurtmangiz tayyorlanmoqda.</p>
+<div class="su"><div class="row"><span>Buyurtma raqami</span><b>${done.no}</b></div><div class="row"><span>Mahsulotlar</span><b>${done.q} ta</b></div><div class="row"><span>Toʻlov usuli</span><b>${done.m}</b></div><div class="row"><span>Manzil</span><b>${e(done.a)}</b></div><div class="row tot"><span>Jami</span><b>${f(done.tot)}</b></div></div>
+<button class="cta" data-a="home"><span>Xaridni davom ettirish</span></button></section>`}
+
+function render(){
+ const o=$('.sh'),y=o?o.scrollTop:0;
+ $('#app').innerHTML={shop:vShop,cart:vCart,checkout:vCo,done:vDone}[view]();
+ $('#sheet').innerHTML=sheet()+(proc?'<div class="ov pc"><i class="spin"></i><p>Toʻlov amalga oshirilmoqda…</p></div>':'');
+ const n=$('.sh');if(n)n.scrollTop=y;
+ document.body.classList.toggle('lock',!!sel||proc);tgSync()}
+function upd(x,k,v){const i=cart[x];i[k]=v;const y=cart.findIndex((j,n)=>n!=x&&key(j,i));ed=x;if(y>=0){cart[y].q=clamp(cart[y].q+i.q,1,10);cart.splice(x,1);ed=y>x?y-1:y}save()}
+function bad(){hap('error');render();setTimeout(()=>{const x=$('.bad input,.bad textarea');x&&x.focus()},60)}
+function finish(){hap('success');proc=false;done={no:'XA-'+(100000+Math.floor(Math.random()*900000)),q:cnt(),tot:sub()+ship(),m:M.find(x=>x[0]==pay)[1],a:D.a.trim(),n:D.n.trim().split(' ')[0]};cart=[];save();D.cn=D.ce=D.cv='';view='done';scrollTo(0,0);render()}
+
+function act(a,v,i){
+ if(a=='cat')cat=v;
+ else if(a=='open'){const p=pr(+v);sel={id:p.id,c:0,s:p.z[0],q:1};fresh=true}
+ else if(a=='close')sel=null;
+ else if(a=='sc')sel.c=+v;
+ else if(a=='ss')sel.s=v;
+ else if(a=='sq')sel.q=clamp(sel.q+ +v,1,10);
+ else if(a=='add'){hap('success');const n={id:sel.id,c:sel.c,s:sel.s,q:sel.q},o=cart.find(j=>key(j,n));if(o)o.q=clamp(o.q+n.q,1,10);else cart.push(n);sel=null;save();toast('Savatga qoʻshildi')}
+ else if(a=='cart'){view='cart';ed=-1;scrollTo(0,0)}
+ else if(a=='cq'){cart[i].q=clamp(cart[i].q+ +v,1,10);save()}
+ else if(a=='rm'){cart.splice(i,1);ed=-1;save()}
+ else if(a=='ed')ed=ed==i?-1:i;
+ else if(a=='ec')upd(i,'c',+v);
+ else if(a=='es')upd(i,'s',v);
+ else if(a=='co'){view='checkout';step=1;E={};scrollTo(0,0)}
+ else if(a=='back'){E={};if(view=='checkout'&&step==2)step=1;else view=view=='checkout'?'cart':'shop';scrollTo(0,0)}
+ else if(a=='home'){view='shop';scrollTo(0,0)}
+ else if(a=='pm'){pay=v;E={}}
+ else if(a=='s2'){E={};
+  if(D.n.trim().length<3)E.n='Ism va familiyangizni kiriting';
+  if(D.t.replace(/\D/g,'').length!=12)E.t='Telefon raqamini toʻliq kiriting';
+  if(D.a.trim().length<8)E.a='Manzilni batafsil yozing: shahar, koʻcha, uy';
+  if(Object.keys(E).length)return bad();
+  step=2;scrollTo(0,0)}
+ else if(a=='pay'){E={};
+  if(pay=='card'){const n=D.cn.replace(/\s/g,''),[m,y]=D.ce.split('/').map(Number),t=new Date();
+   if(n.length!=16||!lu(n))E.cn='Karta raqami notoʻgʻri';
+   if(!(m>=1&&m<=12&&y>=0&&(2000+y>t.getFullYear()||(2000+y==t.getFullYear()&&m>=t.getMonth()+1))))E.ce='Muddatni tekshiring';
+   if(D.cv.length!=3)E.cv='3 ta raqam kiriting'}
+  if(Object.keys(E).length)return bad();
+  proc=true;render();submit();return}
+ render()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');b&&act(b.dataset.a,b.dataset.v,+b.dataset.i)});
+document.addEventListener('input',ev=>{
+ const el=ev.target,k=el.dataset.f;if(!k)return;
+ if(k=='cn'){el.value=el.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})(?=.)/g,'$1 ')}
+ else if(k=='ce'){const d=el.value.replace(/\D/g,'').slice(0,4);el.value=d.length>2?d.slice(0,2)+'/'+d.slice(2):d}
+ else if(k=='cv')el.value=el.value.replace(/\D/g,'').slice(0,3);
+ else if(k=='t')el.value=fp(el.value);
+ D[k]=el.value;
+ if(k=='cn'||k=='ce'){$('#pn').textContent=D.cn||'•••• •••• •••• ••••';$('#pb').textContent=bn(D.cn)||'Karta';$('#pe').textContent=D.ce||'MM/YY'}
+ const w=el.closest('.fld');if(w&&w.classList.contains('bad')){w.classList.remove('bad');w.querySelector('small').textContent=''}});
+document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&sel){sel=null;render()}});
+render();
+</script>
+</body>
+</html>
